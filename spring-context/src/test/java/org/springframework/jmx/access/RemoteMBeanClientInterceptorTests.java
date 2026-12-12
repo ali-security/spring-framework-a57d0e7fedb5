@@ -41,14 +41,11 @@ import org.springframework.util.SocketUtils;
  */
 public class RemoteMBeanClientInterceptorTests extends MBeanClientInterceptorTests {
 
-	private static final int SERVICE_PORT;
+	// Per-instance port (JUnit 4 creates one instance per test): a single static port is re-bound
+	// by every test and intermittently fails with "Address already in use" (TIME_WAIT).
+	private final int SERVICE_PORT = SocketUtils.findAvailableTcpPort();
 
-	private static final String SERVICE_URL;
-
-	static {
-		SERVICE_PORT = SocketUtils.findAvailableTcpPort();
-		SERVICE_URL = "service:jmx:jmxmp://localhost:" + SERVICE_PORT;
-	}
+	private final String SERVICE_URL = "service:jmx:jmxmp://localhost:" + SERVICE_PORT;
 
 
 	private JMXConnectorServer connectorServer;
